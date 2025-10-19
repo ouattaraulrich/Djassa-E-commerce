@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJASSA Market - Premium E-commerce</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a2744 50%, #2d3f5f 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 4.5rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logo-section:hover {
+            transform: scale(1.02);
+        }
+
+        .logo {
+            width: 3.5rem;
+            height: 3.5rem;
+            background: linear-gradient(135deg, #10b981, #059669);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(16, 185, 129, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.2);
+            overflow: hidden;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .logo:hover {
+            background: linear-gradient(135deg, #34d399, #10b981);
+            transform: scale(1.08);
+            box-shadow: 0 12px 32px rgba(16, 185, 129, 0.35);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 4px 20px rgba(16, 185, 129, 0.2);
+        }
+
+        .nav-links {
+            display: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #10b981;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #10b981;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            font-size: 1.5rem;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero {
+            padding: 6rem 0;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            text-shadow: 0 4px 20px rgba(16, 185, 129, 0.2);
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 2.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(16, 185, 129, 0.4);
+            background: linear-gradient(135deg, #34d399, #10b981);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        section {
+            display: none;
+            padding: 4rem 0;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        section h1, section h2 {
+            color: white;
+            font-weight: 700;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            margin-bottom: 3rem;
+            letter-spacing: -0.5px;
+        }
+
+        section h1 {
+            font-size: 2.5rem;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.23, 1, 0.320, 1);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.4);
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.2);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 15rem;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .card:hover .card-image {
+            transform: scale(1.08);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-desc {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: auto;
+        }
+
+        .card-price {
+            color: #10b981;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+            background: linear-gradient(135deg, #34d399, #10b981);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-section {
+            margin-bottom: 4rem;
+        }
+
+        .product-section h3 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .about-card {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .about-card:hover {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: rgba(16, 185, 129, 0.4);
+            transform: translateX(5px);
+        }
+
+        .about-card h2 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-card p {
+            color: rgba(255, 255, 255, 0.75);
+            line-height: 1.7;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .value-box {
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .value-box:hover {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: rgba(16, 185, 129, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .value-box h3 {
+            color: #10b981;
+            margin-bottom: 0.75rem;
+        }
+
+        .value-box p {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 0.9rem;
+        }
+
+        .cart-item {
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .cart-item:hover {
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(16, 185, 129, 0.35);
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            color: white;
+            font-weight: 600;
+        }
+
+        .cart-item-qty {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .cart-item-price {
+            color: #10b981;
+            font-weight: 700;
+            min-width: 80px;
+            text-align: right;
+        }
+
+        .btn-remove {
+            background: none;
+            border: none;
+            color: #f87171;
+            cursor: pointer;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .btn-remove:hover {
+            color: #ef4444;
+        }
+
+        .cart-summary {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-empty {
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px dashed rgba(16, 185, 129, 0.3);
+            border-radius: 20px;
+            padding: 4rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-content {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 25px;
+            padding: 2.5rem;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-content h2 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid rgba(16, 185, 129, 0.2);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .modal-input:focus {
+            outline: none;
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.15);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+            padding: 0.75rem;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn-primary {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .modal-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .modal-btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1.5px solid rgba(16, 185, 129, 0.2);
+            color: white;
+        }
+
+        .modal-btn-secondary:hover {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.4);
+        }
+
+        footer {
+            background: rgba(10, 14, 39, 0.9);
+            border-top: 1px solid rgba(16, 185, 129, 0.2);
+            margin-top: 4rem;
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #10b981;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #10b981;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(16, 185, 129, 0.2);
+            padding-top: 2rem;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+
+            .cart-item {
+                flex-direction: column;
+            }
+
+            .cart-item-price {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="#home" onclick="showSection('home')" class="logo-section">
+                <div class="logo"><img src="WhatsApp Image 2025-10-18 at 21.58.33.jpeg" alt="DJASSA Logo"></div>
+                <span class="logo-text">DJASSA</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#home" onclick="showSection('home')">Accueil</a>
+                <a href="#products" onclick="showSection('products')">Catalogue</a>
+                <a href="#about" onclick="showSection('about')">À Propos</a>
+                <a href="#cart" onclick="openLoginModal()">🔐 Connexion</a>
+                <div class="cart-icon" onclick="showSection('cart')">
+                    🛒
+                    <div class="cart-badge" id="cartBadge">0</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <h2>Connexion</h2>
+            <input type="email" class="modal-input" placeholder="Email">
+            <input type="password" class="modal-input" placeholder="Mot de passe">
+            <div class="modal-buttons">
+                <button class="modal-btn-primary" onclick="closeLoginModal()">Se connecter</button>
+                <button class="modal-btn-secondary" onclick="closeLoginModal()">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <section id="home" class="active">
+        <div class="hero">
+            <div class="container">
+                <h1>Bienvenue chez DJASSA Market</h1>
+                <p>Découvrez une sélection premium de produits de qualité</p>
+                <button class="btn-primary" onclick="showSection('products')">Voir le Catalogue</button>
+            </div>
+        </div>
+
+        <div style="padding: 4rem 0;">
+            <div class="container">
+                <h2>Nos Catégories</h2>
+                <div class="grid">
+                    <a href="#products" onclick="showSection('products')" class="card" style="text-decoration: none;">
+                        <img src="https://www.usinenouvelle.com/mediatheque/6/8/4/001413486_896x598_c.jpg" alt="Téléphones" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Téléphones</div>
+                            <div class="card-desc">8 produits premium</div>
+                        </div>
+                    </a>
+                    <a href="#products" onclick="showSection('products')" class="card" style="text-decoration: none;">
+                        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=400&fit=crop" alt="Ordinateurs" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Ordinateurs</div>
+                            <div class="card-desc">8 produits sélectionnés</div>
+                        </div>
+                    </a>
+                    <a href="#products" onclick="showSection('products')" class="card" style="text-decoration: none;">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop" alt="Accessoires" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Accessoires</div>
+                            <div class="card-desc">8 produits exclusifs</div>
+                        </div>
+                    </a>
+                    <a href="#products" onclick="showSection('products')" class="card" style="text-decoration: none;">
+                        <img src="https://tropicaletransit.ci/wp-content/uploads/2016/09/high-tech-1024x576.jpg" alt="Électronique" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Électronique</div>
+                            <div class="card-desc">8 produits high-tech</div>
+                        </div>
+                    </a>
+                    <a href="#products" onclick="showSection('products')" class="card" style="text-decoration: none;">
+                        <img src="https://magazine.chrono24.com/cdn-cgi/image/f=auto,metadata=none,fit=cover,q=65,w=1200,h=600,dpr=2.0/2022/04/Rolex-Opinion-21-scaled.jpg" alt="Mode" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Mode</div>
+                            <div class="card-desc">8 articles de luxe</div>
+                        </div>
+                    </a>
+                    <a href="#products" onclick="showSection('products')" class="card" style="text-decoration: none;">
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=400&fit=crop" alt="Maison" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Maison</div>
+                            <div class="card-desc">8 produits design</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <div class="container">
+            <h1>Notre Catalogue Complet</h1>
+
+            <div class="product-section">
+                <h3>Téléphones</h3>
+                <div class="products-grid">
+                    <div class="card">
+                        <img src="https://images.macrumors.com/t/TkNh1oQ0-9TnnBjDnLyuz6yLkjE=/1600x0/article-new/2023/09/iPhone-15-General-Feature-Black.jpg" alt="iPhone 15 Pro" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">iPhone 15 Pro</div>
+                            <div class="card-price">650.000 Fcfa</div>
+                            <button class="btn-secondary" onclick="addToCart(1, 'iPhone 15 Pro',650000, 'https://images.macrumors.com/t/TkNh1oQ0-9TnnBjDnLyuz6yLkjE=/1600x0/article-new/2023/09/iPhone-15-General-Feature-Black.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://www.01net.com/app/uploads/2022/06/iPhone-14-design-1.jpg" alt="iPhone 14" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">iPhone 14</div>
+                            <div class="card-price">450.000 Fcfa</div>
+                            <button class="btn-secondary" onclick="addToCart(2, 'iPhone 14', 450000, 'https://www.01net.com/app/uploads/2022/06/iPhone-14-design-1.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iphone13_design_09142021_big.jpg.slideshow-large.jpg" alt="iPhone 13" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">iPhone 13</div>
+                            <div class="card-price">250.000 Fcfa</div>
+                            <button class="btn-secondary" onclick="addToCart(3, 'iPhone 13', 250000, 'https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iphone13_design_09142021_big.jpg.slideshow-large.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.samsung.com/africa_fr/smartphones/galaxy-s24-ultra/images/galaxy-s24-ultra-highlights-color-titanium-gray-back-mo.jpg?imbypass=true" alt="Samsung Galaxy S24" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Samsung Galaxy S24</div>
+                            <div class="card-price">900.000 Fcfa</div>
+                            <button class="btn-secondary" onclick="addToCart(4, 'Samsung Galaxy S24',900000, 'https://images.samsung.com/africa_fr/smartphones/galaxy-s24-ultra/images/galaxy-s24-ultra-highlights-color-titanium-gray-back-mo.jpg?imbypass=true')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://www.vopmart.com/media/catalog/product/cache/ee14c5ab36c97d39d331f867fa3bee63/p/s/psd-al00.jpg" alt="Huawei Nova flip" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Huawei Nova flip</div>
+                            <div class="card-price">745.000 Fcfa</div>
+                            <button class="btn-secondary" onclick="addToCart(5, 'Huawei Nova flip', 745000, 'https://www.vopmart.com/media/catalog/product/cache/ee14c5ab36c97d39d331f867fa3bee63/p/s/psd-al00.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://www.notebookcheck.biz/fileadmin/Notebooks/News/_nc4/vivo-x100-pro-header-eu.jpg.JPEG" alt="Vivo Y90" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Vivo Y90</div>
+                            <div class="card-price">$625.000 Fcfa</div>
+                            <button class="btn-secondary" onclick="addToCart(6, 'Vivo Y90', 625000, 'https://www.notebookcheck.biz/fileadmin/Notebooks/News/_nc4/vivo-x100-pro-header-eu.jpg.JPEG')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://macavenue.fr/modules/prettyblocks/views/images/samsung-galaxy-z-fold7-y-galaxy-z-flip-7-filtrados.jpg" alt="Samsung Z Flip 7" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Samsung Z Flip 7</div>
+                            <div class="card-price">995.000 Fcfa</div>
+                            <button class="btn-secondary" onclick="addToCart(7, 'Samsung Z Flip 7', 995000, 'https://macavenue.fr/modules/prettyblocks/views/images/samsung-galaxy-z-fold7-y-galaxy-z-flip-7-filtrados.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://cdn.prod.website-files.com/6564ea125e336dd2ae2cf153/682dda20d32bf9e5e019a34f_google%20pixel%208%20(2).jpg" alt="Google Pixel 8" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Google Pixel 8</div>
+                            <div class="card-price">350.000 Fcfa</div>
+                            <button class="btn-secondary" onclick="addToCart(8, 'Google Pixel 8', 350000, 'https://cdn.prod.website-files.com/6564ea125e336dd2ae2cf153/682dda20d32bf9e5e019a34f_google%20pixel%208%20(2).jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-section">
+                <h3>Ordinateurs</h3>
+                <div class="products-grid">
+                    <div class="card">XTN6I/
+                        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=400&fit=crop" alt="MacBook Pro 16" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">MacBook Pro 16"</div>
+                            <div class="card-price">1.499.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(9, 'MacBook Pro 16', 1499400 , 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=400&fit=crop')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/page/franchise/xps/fy24-family-launch/laptop-xps-franchise-page-14-9440-sl-mod2-1920x1440-collapsed-periwinkle.png?fmt=png-alpha&wid=1920&hei=1440" alt="Dell XPS 15" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Dell XPS 15</div>
+                            <div class="card-price">1.079.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(10, 'Dell XPS 15', 1079400 , 'https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/page/franchise/xps/fy24-family-launch/laptop-xps-franchise-page-14-9440-sl-mod2-1920x1440-collapsed-periwinkle.png?fmt=png-alpha&wid=1920&hei=1440')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://pomme-z.be/wp-content/uploads/2024/01/macbook-air-13-pouce-m2.jpg" alt="MacBook Air M2" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">MacBook Air M2</div>
+                            <div class="card-price">959.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(11, 'MacBook Air M2', 959400, 'https://pomme-z.be/wp-content/uploads/2024/01/macbook-air-13-pouce-m2.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                     <div class="card">
+                        <img src="https://pcgamercasa.ma/13901-large_default/pc-gamer-ryzen-9-7gen-7950x32gb500gb1tbrtx-3060-12gb.jpg" alt="PC Gamer" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">PC Gamer</div>
+                            <div class="card-price"> 900.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(12, 'PC Gamer',  900400 , 'https://pcgamercasa.ma/13901-large_default/pc-gamer-ryzen-9-7gen-7950x32gb500gb1tbrtx-3060-12gb.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                     <div class="card">
+                        <img src="https://hp.estore.ci/wp-content/uploads/2024/09/ORDINATEUR-VICTUS-BY-HP-face.png" alt="PC Victus" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">PC victus</div>
+                            <div class="card-price"> 920.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(13, 'PC Victus ', 920400, 'https://hp.estore.ci/wp-content/uploads/2024/09/ORDINATEUR-VICTUS-BY-HP-face.png')">Ajouter</button>
+                        </div>
+                    </div>
+                     <div class="card">
+                        <img src="https://tic.ci/storage/elite1.jpg" alt="HP Elitebook" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">HP Elitebook</div>
+                            <div class="card-price">900.000 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(14, 'HP Elitebook', 900000, 'https://tic.ci/storage/elite1.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                     <div class="card">
+                        <img src="https://www.eas.ci/wp-content/uploads/2025/04/HP_LAPTOP_15S-FQ2011NF.webp" alt="HP Notebook" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">HP Notebook</div>
+                            <div class="card-price">779.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(15, 'HP Notebook', 779400, 'https://www.eas.ci/wp-content/uploads/2025/04/HP_LAPTOP_15S-FQ2011NF.webp')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://sm.pcmag.com/t/pcmag_me/review/l/lenovo-thi/lenovo-thinkpad-x9-15-aura-edition_j6yr.1200.jpg" alt="Lenovo ThinkPad" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Lenovo ThinkPad</div>
+                            <div class="card-price">779.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(16, 'Lenovo ThinkPad', 779400, 'https://sm.pcmag.com/t/pcmag_me/review/l/lenovo-thi/lenovo-thinkpad-x9-15-aura-edition_j6yr.1200.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-section">
+                <h3>Accessoires</h3>
+                <div class="products-grid">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop" alt="AirPods Pro" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">AirPods Pro</div>
+                            <div class="card-price">149.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(13, 'AirPods Pro',149400, 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop')">Ajouter</button>
+                        </div>
+                    </div>
+                     <div class="card">
+                        <img src="https://c.pxhere.com/photos/e8/d9/Gaming-1614745.jpg!s2" alt="Manette PS4" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Manette PS4</div>
+                            <div class="card-price">59.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(11, 'Manette PS4', 59400, 'https://c.pxhere.com/photos/e8/d9/Gaming-1614745.jpg!s2')">Ajouter</button>
+                        </div>
+                    </div>
+                     <div class="card">
+                        <img src="https://store.justtravelingthru.com/cdn/shop/products/7a7d3216ffd9154e7ef69e7e92c5d689.jpg?v=1674757534&width=1946" alt="Mug café" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Mug café</div>
+                            <div class="card-price">19.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(11, 'Mug café', 19400, 'https://store.justtravelingthru.com/cdn/shop/products/7a7d3216ffd9154e7ef69e7e92c5d689.jpg?v=1674757534&width=1946')">Ajouter</button>
+                        </div>
+                    </div>
+                     <div class="card">
+                        <img src="https://res.cloudinary.com/sharkninja/image/upload/b_rgb:FFFFFF,c_pad,dpr_2.0,f_auto,h_300,q_auto,w_300/c_pad,h_300,w_300/v1736849108/France/Shark/Products/HD752EU/Gallery/HD752EU_FR_01?pgw=1" alt="sèche cheveux" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">sèche cheveux</div>
+                            <div class="card-price">95.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(11, 'sèche cheveux', 95400, 'https://res.cloudinary.com/sharkninja/image/upload/b_rgb:FFFFFF,c_pad,dpr_2.0,f_auto,h_300,q_auto,w_300/c_pad,h_300,w_300/v1736849108/France/Shark/Products/HD752EU/Gallery/HD752EU_FR_01?pgw=1')">Ajouter</button>
+                        </div>
+                    </div>
+                     <div class="card">
+                        <img src="https://cleophearesinea.com/3989-large_default/porte-cle-bonbon-ours-coloris-au-choix.jpg" alt="porte-clés" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Porte-clés</div>
+                            <div class="card-price"> 9.000 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(11, 'Porte-clés',  9000 , 'https://cleophearesinea.com/3989-large_default/porte-cle-bonbon-ours-coloris-au-choix.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop" alt="Apple Watch" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Apple Watch Series 9</div>
+                            <div class="card-price">239.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(14, 'Apple Watch Series 9', 239400, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&h=400&fit=crop" alt="Coque iPhone" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Coque iPhone Premium</div>
+                            <div class="card-price">29.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(15, 'Coque iPhone Premium', 29400, 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&h=400&fit=crop')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://m.media-amazon.com/images/I/61W3c11YmCL.jpg" alt="Chargeur" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Chargeur Rapide 65W</div>
+                            <div class="card-price">7.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(16, 'Chargeur Rapide 65W',7400, 'https://m.media-amazon.com/images/I/61W3c11YmCL.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-section">
+                <h3>Électronique</h3>
+                <div class="products-grid">
+                    <div class="card">
+                        <img src="https://1.img-dpreview.com/files/p/E~TS590x0~articles/7686672267/Product-Images/Sony_a6700_3qtr_left.jpeg" alt="Caméra Sony" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Caméra Sony A6700</div>
+                            <div class="card-price">1.199.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(17, 'Caméra Sony A6700', 1199400, 'https://1.img-dpreview.com/files/p/E~TS590x0~articles/7686672267/Product-Images/Sony_a6700_3qtr_left.jpeg')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://amateurphotographer.com/wp-content/uploads/sites/7/2023/06/Canon_EOS_R6_Mark_II-01.jpg" alt="Canon EOS" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Canon EOS R6</div>
+                            <div class="card-price">1.499.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(18, 'Canon EOS R6', 1499400 , 'https://amateurphotographer.com/wp-content/uploads/sites/7/2023/06/Canon_EOS_R6_Mark_II-01.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://img.youtube.com/vi/xi85DAbv5oU/maxresdefault.jpg" alt="Drone DJI" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Drone DJI Air 3S</div>
+                            <div class="card-price">599.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(19, 'Drone DJI Air 3S', 599400, 'https://img.youtube.com/vi/xi85DAbv5oU/maxresdefault.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=400&h=400&fit=crop" alt="Écran 4K" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Écran 4K UltraWide</div>
+                            <div class="card-price">359.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(20, 'Écran 4K UltraWide', 359400, 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=400&h=400&fit=crop')">Ajouter</button>
+                        </div>
+                    </div>
+                     <div class="card">
+                        <img src="https://www.cboutiq.ci/wp-content/uploads/2025/07/IMG_0661-300x300.jpeg" alt="clés USB" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Clés USB</div>
+                            <div class="card-price">9.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(11, 'Clés USB', 9400, 'https://www.cboutiq.ci/wp-content/uploads/2025/07/IMG_0661-300x300.jpeg')">Ajouter</button>
+                        </div>
+                    </div>
+                     <div class="card">
+                        <img src="https://blog-media.but.fr/wp-content/uploads/2023/06/05-quel-fer-a-repasser-prendre.jpg" alt="Fer à reppaser" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Fer à repasser</div>
+                            <div class="card-price">59.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(11, 'Fer à repasser', 59400 , 'https://blog-media.but.fr/wp-content/uploads/2023/06/05-quel-fer-a-repasser-prendre.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                     <div class="card">
+                        <img src="https://static.wixstatic.com/media/a2826a_21420bfebac04589a249eea72eae29ac~mv2.jpeg/v1/fit/w_500,h_500,q_90/file.jpg" alt="Support D'ordinateur" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Support d'ordinateur</div>
+                            <div class="card-price">9.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(11, 'Support Dordinateur', 9400, 'https://static.wixstatic.com/media/a2826a_21420bfebac04589a249eea72eae29ac~mv2.jpeg/v1/fit/w_500,h_500,q_90/file.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                     <div class="card">
+                        <img src="https://thumb.pccomponentes.com/w-530-530/articles/1078/10789862/1999-nzxt-f120-ventilador-suplementario-rgb-120mm-negro.jpg" alt="Ventilateur d'ordinateur" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title"> Ventilateur d'ordinateur</div>
+                            <div class="card-price">59.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(11, 'Ventilateur Dordinateur', 59400, 'https://thumb.pccomponentes.com/w-530-530/articles/1078/10789862/1999-nzxt-f120-ventilador-suplementario-rgb-120mm-negro.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-section">
+                <h3>Mode</h3>
+                <div class="products-grid">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=400&h=400&fit=crop" alt="Montre Rolex" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Montre Rolex Submariner</div>
+                            <div class="card-price">5.399.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(21, 'Montre Rolex Submariner', 5.399400 , 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=400&h=400&fit=crop')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=400&fit=crop" alt="Lunettes Ray-Ban" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Lunettes Ray-Ban</div>
+                            <div class="card-price">113.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(22, 'Lunettes Ray-Ban', 113400 , 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=400&fit=crop')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&h=400&fit=crop" alt="Sac Cuir" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Sac Cuir Luxe</div>
+                            <div class="card-price"> 299.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(23, 'Sac Cuir Luxe', 299400, 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&h=400&fit=crop')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop" alt="Sneakers" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Sneakers Premium</div>
+                            <div class="card-price">49.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(24, 'Sneakers Premium', 49400, 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images-cdn.ubuy.com.ph/65c2e6a657126c6d807411f0-vans-knu-skool-skate-shoes-sneakers.jpg" alt="Vans Knus skool" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Vans Knus skool</div>
+                            <div class="card-price">25.000 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(25, 'Vans Knus skool', 25000, 'https://images-cdn.ubuy.com.ph/65c2e6a657126c6d807411f0-vans-knu-skool-skate-shoes-sneakers.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://wokecustoms.com/cdn/shop/files/personalised_custom_nike_air_force_1s_cartoon_2_1_ad6c614d-ba0d-4096-a24a-06829ca1314c.webp?v=1754050930" alt="Air Force 1" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Air Force 1</div>
+                            <div class="card-price">15.000 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(26, 'Air Force 1', 15000, 'https://wokecustoms.com/cdn/shop/files/personalised_custom_nike_air_force_1s_cartoon_2_1_ad6c614d-ba0d-4096-a24a-06829ca1314c.webp?v=1754050930')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://media.gqmagazine.fr/photos/65bbb980c4f9f9f89f77dbed/4:3/w_1440,h_1080,c_limit/Nike_0224.jpg" alt="Air Max DN" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Air Max DN</div>
+                            <div class="card-price">20.000 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(27, 'Air Max DN', 20000, 'https://media.gqmagazine.fr/photos/65bbb980c4f9f9f89f77dbed/4:3/w_1440,h_1080,c_limit/Nike_0224.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://size.ge/wp-content/uploads/2023/11/SON_4654-scaled-600x400.jpg" alt="Campus Adidas" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Campus Adidas</div>
+                            <div class="card-price">17.000 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(28, 'Campus Adidas', 17000, 'https://size.ge/wp-content/uploads/2023/11/SON_4654-scaled-600x400.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-section">
+                <h3>Maison</h3>
+                <div class="products-grid">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=400&fit=crop" alt="Canapé" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Canapé Design Scandinave</div>
+                            <div class="card-price">779.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(29, 'Canapé Design Scandinave', 779400, 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=400&fit=crop')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://cdn1.domadoo.fr/29291-large_default/eve-lampe-led-intelligente-portable-eve-flare-homekit.jpg" alt="Lampe LED" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Lampe LED Intelligente</div>
+                            <div class="card-price">77.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(30, 'Lampe LED Intelligente', 77400, 'https://cdn1.domadoo.fr/29291-large_default/eve-lampe-led-intelligente-portable-eve-flare-homekit.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://pic.clubic.com/v1/images/2112651/raw" alt="Enceinte" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Enceinte Bluetooth Premium</div>
+                            <div class="card-price">179.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(31, 'Enceinte Bluetooth Premium', 179400, 'https://pic.clubic.com/v1/images/2112651/raw')">Ajouter</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://www.wekiwi.fr/wp-content/uploads/2020/11/33c468_91fa6039870a43bd9766c128b4e86d0amv2.jpeg" alt="Climatiseur" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Climatiseur Inverter</div>
+                            <div class="card-price">539.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(32, 'Climatiseur Inverter', 539400 , 'https://www.wekiwi.fr/wp-content/uploads/2020/11/33c468_91fa6039870a43bd9766c128b4e86d0amv2.jpeg')">Ajouter</button>
+                        </div>
+                    </div>
+                     <div class="card">
+                        <img src="https://www.lavieennoeuds.com/wp-content/uploads/2024/02/1707784308_coussins-thematiques-patrons-faciles-pour-decorer-chaque-saison-1.jpg" alt="Coussins saisonniers" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Coussins saisonniers</div>
+                            <div class="card-price">39.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(11, 'Coussins saisonniers', 39400, 'https://www.lavieennoeuds.com/wp-content/uploads/2024/02/1707784308_coussins-thematiques-patrons-faciles-pour-decorer-chaque-saison-1.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                     <div class="card">
+                        <img src="https://univershabitat.fr/wp-content/uploads/2025/07/Top-10-des-accessoires-de-decoration-elegants-pour-sublimer-votre-maison-2-1024x572.jpg" alt="Chaise d'interieur" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Chaise d'interieur</div>
+                            <div class="card-price">139.400 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(11, 'Chaise dinterieur', 139400, 'https://univershabitat.fr/wp-content/uploads/2025/07/Top-10-des-accessoires-de-decoration-elegants-pour-sublimer-votre-maison-2-1024x572.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                     <div class="card">
+                        <img src="https://resize.elle.fr/original/var/plain_site/storage/images/deco/news-tendances/accessoires-deco-en-lin/104962277-1-fre-FR/On-craque-pour-les-accessoires-deco-en-lin.jpg" alt="Tables a manger" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Tables a manger</div>
+                            <div class="card-price">150.900 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(11, 'Tables a manger', 150900, 'https://resize.elle.fr/original/var/plain_site/storage/images/deco/news-tendances/accessoires-deco-en-lin/104962277-1-fre-FR/On-craque-pour-les-accessoires-deco-en-lin.jpg')">Ajouter</button>
+                        </div>
+                    </div>
+                     <div class="card">
+                        <img src="https://i0.wp.com/www.inais-home.com/wp-content/uploads/2025/08/b5221719-6256-453c-a541-f1c520db1ff8.webp?resize=430%2C430&ssl=1" alt="Meubles de salon" class="card-image">
+                        <div class="card-content">
+                            <div class="card-title">Meubles de salon</div>
+                            <div class="card-price">$359.900 FCFA</div>
+                            <button class="btn-secondary" onclick="addToCart(11, 'Meubles de salon', 359900, 'https://i0.wp.com/www.inais-home.com/wp-content/uploads/2025/08/b5221719-6256-453c-a541-f1c520db1ff8.webp?resize=430%2C430&ssl=1')">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+     
+
+    <section id="about">
+        <div class="container">
+            <h1>À Propos de DJASSA Market</h1>
+
+            <div class="about-card">
+                <h2>Notre Histoire</h2>
+                <p>DJASSA Market est une plateforme e-commerce premium fondée avec la vision de vous offrir les meilleurs produits de qualité, à des prix compétitifs. Depuis nos débuts, nous nous engageons à fournir une expérience d'achat exceptionnelle avec un service client irréprochable.</p>
+            </div>
+
+            <div class="about-card">
+                <h2>Notre Mission</h2>
+                <p>Nous croyons que chaque client mérite un service de qualité supérieure. Notre mission est de rendre les produits premium accessibles à tous, en assurant la satisfaction de nos clients à travers une large gamme de catégories et une livraison rapide.</p>
+            </div>
+
+            <div class="about-card">
+                <h2>Nos Valeurs</h2>
+                <div class="values-grid">
+                    <div class="value-box">
+                        <h3>Qualité</h3>
+                        <p>Nous sélectionnons uniquement les meilleurs produits pour nos clients, sans compromis.</p>
+                    </div>
+                    <div class="value-box">
+                        <h3>Confiance</h3>
+                        <p>La transparence et l'honnêteté sont au cœur de nos opérations quotidiennes.</p>
+                    </div>
+                    <div class="value-box">
+                        <h3>Service</h3>
+                        <p>Votre satisfaction est notre priorité absolue et nous y consacrons tous nos efforts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cart">
+        <div class="container">
+            <h1>Votre Panier</h1>
+            <div id="cartContainer"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>DJASSA Market</h3>
+                    <p>Votre destination principale pour les produits de qualité Superieur.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Liens Rapides</h3>
+                    <a href="#home" onclick="showSection('home')">Accueil</a><br>
+                    <a href="#products" onclick="showSection('products')">Catalogue</a><br>
+                    <a href="#about" onclick="showSection('about')">À Propos</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>shalomassi1@gmail.com</p>
+                    <p>Angekone474@gmail.com</p>
+                    <p>emmanuelkadio51@gmail.com</p>
+                    <p>Effeldoukrou@gmail.com</p>
+                    <p>Eldad.bamba.king@gmail.com</p>
+                    <p></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 DJASSA Market. Tous droits réservés.</p>
+                <p> Made by Group 5</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        function showSection(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function addToCart(id, name, price, image) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ id, name, price, image, quantity: 1 });
+            }
+            updateCartBadge();
+            renderCart();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartBadge();
+            renderCart();
+        }
+
+        function updateCartBadge() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartBadge').textContent = count;
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartContainer');
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<div class="cart-empty"><p>Votre panier est vide</p><button class="btn-primary" onclick="showSection(\'products\')">Continuer les achats</button></div>';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                html += `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-qty">Quantité: ${item.quantity}</div>
+                        </div>
+                        <div class="cart-item-price">${itemTotal.toFixed(2)}</div>
+                        <button class="btn-remove" onclick="removeFromCart(${item.id})">Supprimer</button>
+                    </div>
+                `;
+            });
+
+            html += `
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Total:</span>
+                        <span>${total.toFixed(2)}</span>
+                    </div>
+                    <button class="btn-primary" style="width: 100%;">Procéder au paiement</button>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        showSection('home');
+    </script>
