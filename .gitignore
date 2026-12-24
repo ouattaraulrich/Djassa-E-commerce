@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.local
+*.blend1
+blender/out
+.vercel
+__pycache__

@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bissap: #8e1238;
+  --color-nuit: #3a0619;
+  --color-rose: #f2c9d0;
+  --color-lagune: #0b5257;
+  --color-safran: #f5a51b;
+  --color-coton: #f6f4f6;
+  --font-display: 'Anybody Variable', 'Arial Black', sans-serif;
+  --font-sans: 'Mona Sans Variable', system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --breakpoint-md: 52rem;
+}
+
+@layer base {
+  html { background: var(--color-coton); color: var(--color-nuit); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 800; font-stretch: 88%; line-height: 0.94; letter-spacing: -0.02em; text-wrap: balance; }
+  h3 { line-height: 1.1; letter-spacing: -0.01em; }
+  button, a, [role='button'], label { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+  ::selection { background: var(--color-bissap); color: var(--color-rose); }
+  main:focus { outline: none; }
+}
+
+@utility gutter { padding-inline: clamp(1.25rem, 4.5vw, 5rem); }
+@utility text-giant { font-size: clamp(3rem, 9.5vw, 10rem); }
+@utility text-large { font-size: clamp(2.25rem, 5.4vw, 5.5rem); }
+@utility tnum { font-variant-numeric: tabular-nums; }
+
+.lenis.lenis-smooth { scroll-behavior: auto; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+.link { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat; padding-bottom: 2px; transition: background-size 0.5s var(--ease-out); }
+.link:hover { background-size: 0 2px; background-position: 100% 100%; }
+
+.field { width: 100%; border-radius: 0.9rem; background: #fff; border: 2px solid transparent; padding: 0.9rem 1.1rem; color: var(--color-nuit); outline-offset: 0; scroll-margin-block: 9rem; }
+.field::placeholder { color: color-mix(in srgb, var(--color-nuit) 62%, transparent); }
+.field:hover { border-color: var(--color-rose); }
+.field:focus { border-color: var(--color-bissap); outline: none; }
+.field[aria-invalid='true'] { border-color: #c4161c; }
+
+/* Curseur personnalisé : uniquement avec une vraie souris, et jamais dans les champs de saisie. */
+@media (hover: hover) and (pointer: fine) {
+  .has-cursor, .has-cursor a, .has-cursor button, .has-cursor label { cursor: none; }
+  .has-cursor input, .has-cursor textarea { cursor: text; }
+  .has-cursor select { cursor: pointer; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
