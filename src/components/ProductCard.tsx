@@ -10,7 +10,7 @@ import { Picture } from './Picture.tsx'
 /** La carte s'incline vers la souris et montre l'autre profil de l'objet. */
 export function ProductCard({ product: p, ratio = 'aspect-4/5', sizes = '(min-width: 52rem) 33vw, 100vw', eager = false }: { product: Product; ratio?: string; sizes?: string; eager?: boolean }) {
   const ref = useRef<HTMLAnchorElement>(null)
-  const tilt = useFinePointer() && !useReducedMotion()
+  const fine = useFinePointer(), reduced = useReducedMotion(), tilt = fine && !reduced
   useGSAP((_, safe) => {
     const el = ref.current
     if (!tilt || !el || !safe) return

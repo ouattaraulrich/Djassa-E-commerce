@@ -6,3 +6,6 @@ dist
 blender/out
 .vercel
 __pycache__
+
+.vercel
+.env*

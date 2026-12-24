@@ -4,7 +4,7 @@ import { useFinePointer, useReducedMotion } from '../hooks/useMedia.ts'
 
 export function Magnetic({ children, strength = 0.35 }: { children: ReactNode; strength?: number }) {
   const ref = useRef<HTMLSpanElement>(null)
-  const on = useFinePointer() && !useReducedMotion()
+  const fine = useFinePointer(), reduced = useReducedMotion(), on = fine && !reduced
   useGSAP((_, safe) => {
     const el = ref.current
     if (!on || !el || !safe) return
